@@ -5,7 +5,7 @@ namespace FuncPipeline.Internal;
 
 internal class Pipeline : IPipeline
 {
-    internal Pipeline(List<FunctionObject> functions, PipelineRunOptions options)
+    internal Pipeline(List<IDelegateInvoker> functions, PipelineRunOptions options)
     {
         ArgumentNullException.ThrowIfNull(functions, nameof(functions));
         Functions = functions.ToImmutableArray();
@@ -18,7 +18,7 @@ internal class Pipeline : IPipeline
 
     public string? Name { get; internal set; }
 
-    internal ImmutableArray<FunctionObject> Functions { get; }
+    internal ImmutableArray<IDelegateInvoker> Functions { get; }
 
     public async Task<PipelineRunResult> RunAsync(PipelineRunContext? pipelineRunContext = null, CancellationToken cancellationToken = default)
     {
@@ -32,7 +32,7 @@ internal class Pipeline : IPipeline
 
         try
         {
-            await pipelineRunner.RunAsync().ConfigureAwait(false);
+            await pipelineRunner.RunFromAsync(0).ConfigureAwait(false);
         }
         catch(Exception ex)
         {
@@ -42,7 +42,14 @@ internal class Pipeline : IPipeline
         {
             if(!Options.ServiceScopePerFunction)
             {
-                scope?.Dispose();
+                if(scope is IAsyncDisposable asyncScope)
+                {
+                    await asyncScope.DisposeAsync().ConfigureAwait(false);
+                }
+                else
+                {
+                    scope?.Dispose();
+                }
             }
         }
 

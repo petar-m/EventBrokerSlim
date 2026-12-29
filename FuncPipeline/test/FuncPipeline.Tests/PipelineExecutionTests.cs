@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using FakeItEasy;
@@ -159,5 +160,26 @@ public class PipelineExecutionTests
         PipelineRunResult result = await pipeline.RunAsync(cancellationToken: _ct);
 
         Assert.NotNull(result.Context);
+    }
+
+    [Fact]
+    public async Task Next_CalledAgain_RerunsTheSameStep()
+    {
+        int attempts = 0;
+        var pipeline = new PipelineBuilder()
+            .Execute(async (INext next) =>
+            {
+                try { await next.RunAsync(); }
+                catch(InvalidOperationException) { await next.RunAsync(); }
+            })
+            .Execute(() => ++attempts == 1
+                ? throw new InvalidOperationException()
+                : Task.CompletedTask)
+            .Build();
+
+        PipelineRunResult result = await pipeline.RunAsync(cancellationToken: _ct);
+
+        Assert.True(result.IsSuccessful);
+        Assert.Equal(2, attempts);
     }
 }
