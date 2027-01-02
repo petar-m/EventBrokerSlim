@@ -2,7 +2,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var redis = builder.AddRedis("events-db"); // .WithRedisInsight();
 
-builder.AddProject<Projects.RedisTestApp>("redistestapp")
+builder.AddDotnetProject("redistestapp", "../RedisTestApp/RedisTestApp.csproj")
     .WithReference(redis)
     .WaitFor(redis)
     .WithEnvironment("ConnectionStrings__Redis", redis);

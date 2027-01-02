@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "RedisTestApp.AppHost/RedisTestApp.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.2"
+  }
+}

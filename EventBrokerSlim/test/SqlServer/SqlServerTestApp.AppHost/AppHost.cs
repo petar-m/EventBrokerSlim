@@ -3,7 +3,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 var dbServer = builder.AddSqlServer("events-db");
 var db = dbServer.AddDatabase("events", "events");
 
-builder.AddProject<Projects.SqlServerTestApp>("sqlservertestapp")
+builder.AddDotnetProject("sqlservertestapp", "../SqlServerTestApp/SqlServerTestApp.csproj")
     .WithReference(db)
     .WaitFor(db)
     .WithEnvironment("ConnectionStrings__SqlServer", db);

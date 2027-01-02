@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "SqlServerTestApp.AppHost/SqlServerTestApp.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.2"
+  }
+}

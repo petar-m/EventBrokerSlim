@@ -3,7 +3,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 var postgres = builder.AddPostgres("events-db");
 var db = postgres.AddDatabase("events", "events");
 
-builder.AddProject<Projects.PostgreSqlTestApp>("postgresqltestapp")
+builder.AddDotnetProject("postgresqltestapp", "../PostgreSqlTestApp/PostgreSqlTestApp.csproj")
     .WithReference(db)
     .WaitFor(db)
     .WithEnvironment("ConnectionStrings__PostgreSql", db);

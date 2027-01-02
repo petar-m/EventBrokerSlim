@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "MongoDbTestApp.AppHost/MongoDbTestApp.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.2"
+  }
+}
